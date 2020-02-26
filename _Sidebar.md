@@ -1,3 +1,3 @@
 ### Contact ###
 #### Linkedin ####
-vitor-juliani
+[vitor-juliani](https://www.linkedin.com/in/vitor-juliani/)
