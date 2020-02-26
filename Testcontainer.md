@@ -30,8 +30,9 @@ testImplementation("org.testcontainers:junit-jupiter:1.12.5")
 - Avoid specify the version of each dependency
 
 ```
-implementation(plataform("org.testcontainers:testcontainers-bom:1.12.5"))
+implementation(plataform("org.testcontainers:testcontainers-bom:1.12.5")) // import bom
 testImplementation("org.testcontainers:postgresql")
+testImplementation("org.testcontainers:junit-jupiter")
 ```
 
 
