@@ -1,5 +1,3 @@
-### Linkedin ###
+### Contact ###
+#### Linkedin ####
 vitor-juliani
-
-### Facebook ###
-Vitor Juliani
