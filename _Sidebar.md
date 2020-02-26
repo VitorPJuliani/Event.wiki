@@ -1,2 +1,0 @@
-### Linkedin
-vitor-juliani
