@@ -35,7 +35,7 @@ testImplementation("org.testcontainers:postgresql")
 testImplementation("org.testcontainers:junit-jupiter")
 ```
 
-### Create the database container
+### Create database container
 
 There are two ways to instantiate a database container, either by creating a container object or using the JDBC URL.
 
@@ -85,3 +85,16 @@ spring.datasource.url=jdbc:tc:postgresql:9.6-alpine:///eventprojecttest
 ```
 
 To create the JDBC URL for testcontainer, it is necessary add the driver-class-name and use `tc` into default URL. This URL provides a fresh container of the database each time that the application starts up. 
+
+```
+@SpringBootTest
+class JdbcProducerRepositoryTest(@Autowired private val repository: JdbcProducerRepository) {
+```
+
+When using the URL option, the test class does not require the `@Testcontainers` and `@Container` notations, only `@SpringBootTest`, as the data source data is within the Spring application context. So, just make the dependency injection of the repository and start the tests.
+
+[See example](https://github.com/VitorPJuliani/Event/blob/develop/src/test/kotlin/com/example/eventproject/repository/JdbcProducerRepositoryTest.kt)
+
+### Connect to the database container
+
+```
