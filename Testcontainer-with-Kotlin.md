@@ -35,4 +35,51 @@ testImplementation("org.testcontainers:postgresql")
 testImplementation("org.testcontainers:junit-jupiter")
 ```
 
-### Create the container
+### Create the database container
+
+There are two ways to instantiate a database container, either by creating a container object or using the JDBC URL.
+
+#### Container object
+
+- New container for each method
+
+```
+@Testcontainers
+class JdbcEventRepositoyTest {
+
+    @Container
+    private val postgreSQLContainer = PostgreSQLContainer<Nothing>("postgres:9.6-alpine").apply {
+        withDatabaseName("eventprojecttest")
+        start()
+    }
+```
+
+For the creation of a container, it is necessary to use the `@Container` notation on the object to be instantiate, however, it can only be used through the `@Testcontainers` notation in the class.
+The second step is to instantiate the container, using a specific module, `PostgreSQLContainer<Nothing>()`, or generic, `GenericContainer<Nothing>()`. 
+
+To instantiate this object, a specific Docker image can be passed or not, for example `PostgreSQLContainer<Nothing>("postgres:9.6-alpine")`. If the image is not specified, then the latest version is used.
+
+After the instance, some methods can be applied to this object, such as defining the database name, port, user, password and the start of this container.
+
+- Shared container between test methods
+
+```
+@Testcontainers
+class JdbcEventRepositoyTest {
+
+    companion object {
+        @Container
+        private val postgreSQLContainer = PostgreSQLContainer<Nothing>().apply {
+            start()
+        }
+    }
+```
+
+For the container be shared among all test methods of the class, the container instance must be a static object. This is the only difference between instantiate a container for each method and a shared container.  
+
+#### JDBC URL
+
+```
+spring.datasource.driver-class-name=org.testcontainers.jdbc.ContainerDatabaseDriver
+spring.datasource.url=jdbc:tc:postgresql:9.6-alpine:///eventprojecttest
+```
