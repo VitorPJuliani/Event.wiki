@@ -37,7 +37,7 @@ testImplementation("org.testcontainers:junit-jupiter")
 
 ### Create database container
 
-There are two ways to instantiate a database container, either by creating a container object or using the JDBC URL.
+There are two ways to instantiate a [database container](https://www.testcontainers.org/modules/databases/), either by creating a container object or using the JDBC URL.
 
 #### Container object
 
@@ -95,6 +95,54 @@ When using the URL option, the test class does not require the `@Testcontainers`
 
 [See example](https://github.com/VitorPJuliani/Event/blob/develop/src/test/kotlin/com/example/eventproject/repository/JdbcProducerRepositoryTest.kt)
 
-### Connect to the database container
+### Setup 
+```
+fun start() {
+        val dataSource = DataSourceBuilder.create()
+                .url(postgreSQLContainer.jdbcUrl)
+                .username(postgreSQLContainer.username)
+                .password(postgreSQLContainer.password)
+                .build()
+
+        Flyway.configure().dataSource(dataSource).load().migrate()
+
+        val jdbcTemplate = JdbcTemplate(dataSource)
+
+        eventRepository = JdbcEventRepository(jdbcTemplate)
+        producerRepository = JdbcProducerRepository(jdbcTemplate)
+    }
+```
+
+After calling the `start()` method of the container, only when container is an object, we have data for creating the datasource, such as the url, name, username, password and port of the database. Then, create the datasource and instantiate the repository for testing. If database migration is being used, like as Flyway, perform the migration with the created datasource.
+
+### Test
+
+Finally, after all the previous steps, just test.
 
 ```
+@Test
+    fun findAllEvents() {
+
+        val producerForm = ProducerForm(name = "name", email = "email@email.com", document = "123456")
+
+        val producer = producerRepository.saveProducer(producerForm)
+
+        val events = producer?.id?.let {
+            listOf(
+                    EventForm(name = "name", description = "description", date = LocalDate.parse("2020-02-18"), producer = it),
+                    EventForm(name = "name 2", description = "description", date = LocalDate.parse("2020-02-18"), producer = it),
+                    EventForm(name = "name 3", description = "description", date = LocalDate.parse("2020-02-18"), producer = it)
+            )
+        }
+
+        events?.forEach {
+            eventRepository.saveEvent(it)
+        }
+
+        val eventsResult = eventRepository.findAllEvents()
+
+        assertThat(eventsResult).hasSize(3)
+    }
+```
+
+[Complete code](https://github.com/VitorPJuliani/Event)
