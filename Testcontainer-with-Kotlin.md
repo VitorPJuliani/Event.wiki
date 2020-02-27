@@ -59,8 +59,7 @@ class JdbcEventRepositoyTest {
 
 For the creation of a container, it is necessary to use the `@Container` notation on the object to be instantiate, however, it can only be used through the `@Testcontainers` notation in the class.
 The second step is to instantiate the container, using a specific module, `PostgreSQLContainer<Nothing>()`, or generic, `GenericContainer<Nothing>()`. 
-The recommended is pass the Docker image when using GenericContainer.
-To instantiate this object, a specific Docker image can be passed or not, for example `PostgreSQLContainer<Nothing>("postgres:9.6-alpine")`. If the image is not specified, then the latest version is used.
+In this article is used postgreSQLContainer module. To instantiate this object, a specific Docker image can be passed or not, for example `PostgreSQLContainer<Nothing>("postgres:9.6-alpine")`. If the image is not specified, then the latest version is used.
 
 After the instance, some methods can be applied to this object, such as defining the database name, port, user, password and the start of this container.
 
