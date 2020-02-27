@@ -84,4 +84,4 @@ spring.datasource.driver-class-name=org.testcontainers.jdbc.ContainerDatabaseDri
 spring.datasource.url=jdbc:tc:postgresql:9.6-alpine:///eventprojecttest
 ```
 
-To create the JDBC URL for testcontainer, it is necessary add the driver-class-name and use `tc` into default URL. This url provides a fresh container of the database each time that the application starts up. 
+To create the JDBC URL for testcontainer, it is necessary add the driver-class-name and use `tc` into default URL. This URL provides a fresh container of the database each time that the application starts up. 
