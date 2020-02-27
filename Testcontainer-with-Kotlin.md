@@ -8,6 +8,9 @@ The prerequisites to use Testcontainers are [install Docker](https://docs.docker
 
 ## Usage
 
+This article is based on the following code: [https://github.com/VitorPJuliani/Event](https://github.com/VitorPJuliani/Event)
+
+
 ### Dependencie
 
 Testcontainers is distributed in a main functionality JAR and in a specialized module JAR with a common version number and, as a library, it needs to be imported into the project.
@@ -144,5 +147,3 @@ Finally, after all the previous steps, just test.
         assertThat(eventsResult).hasSize(3)
     }
 ```
-
-[Complete code](https://github.com/VitorPJuliani/Event)
