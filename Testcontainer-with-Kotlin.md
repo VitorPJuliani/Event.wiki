@@ -146,7 +146,3 @@ Finally, after all the previous steps, just test.
         assertThat(eventsResult).hasSize(3)
     }
 ```
-
-## Conclusion
-
-In this article, we saw what Testcontainer is and how this library facilitates the creation of integrated tests using docker images to keep the production and development environments as cohesive as possible.
